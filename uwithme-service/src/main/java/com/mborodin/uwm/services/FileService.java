@@ -111,14 +111,14 @@ public class FileService {
         }
     }
 
-    public String saveFile(final MultipartFile file, final Long subjectId, final Integer fileType) {
+    public String saveFile(final MultipartFile file, final Long subjectId, final FileType fileType) {
         final String fileName = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
 
         final var fileEntity = fileRepository.save(FileDB.builder()
                                                          .name(fileName)
                                                          .createDate(Instant.now())
                                                          .subjectId(subjectId)
-                                                         .fileTypeId(fileType)
+                                                         .type(fileType)
                                                          .owner(UserContextHolder.getId())
                                                          .build());
 
@@ -185,8 +185,8 @@ public class FileService {
                                  .map(fileDB -> FileApi.builder()
                                                        .fileId(fileDB.getId())
                                                        .fileName(fileDB.getName())
-                                                       .type(fileDB.getFileTypeId())
-                                                       .fileType(FileType.getById(fileDB.getFileTypeId()))
+                                                       .type(fileDB.getType() == null ? null : fileDB.getType().getId())
+                                                       .fileType(fileDB.getType())
                                                        .subjectId(fileDB.getSubjectId())
                                                        .startAccessTime(fileDB.getCreateDate())
                                                        .teacherId(fileDB.getOwner())
@@ -205,8 +205,8 @@ public class FileService {
                                              .map(fileDb -> FileApi.builder()
                                                                    .fileId(accessToFileDB.getFileId())
                                                                    .fileName(fileDb.getName())
-                                                                   .type(fileDb.getFileTypeId())
-                                                                   .fileType(FileType.getById(fileDb.getFileTypeId()))
+                                                                   .type(fileDb.getType() == null ? null : fileDb.getType().getId())
+                                                                   .fileType(fileDb.getType())
                                                                    .subjectId(fileDb.getSubjectId())
                                                                    .startAccessTime(accessToFileDB.getDateAddAccess())
                                                                    .teacherId(fileDb.getOwner())
@@ -229,8 +229,8 @@ public class FileService {
         return FileApi.builder()
                       .fileId(file.getId())
                       .fileName(file.getName())
-                      .type(file.getFileTypeId())
-                      .fileType(FileType.getById(file.getFileTypeId()))
+                      .type(file.getType() == null ? null : file.getType().getId())
+                      .fileType(file.getType())
                       .subjectId(file.getSubjectId())
                       .teacherId(file.getOwner())
                       .build();

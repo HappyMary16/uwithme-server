@@ -17,4 +17,5 @@
     <include file="004.12_files_add_column_create_date.xml" relativeToChangelogFile="true"/>
     <include file="004.13_files_path_remove_constraint.xml" relativeToChangelogFile="true"/>
     <include file="004.14_files_add_owner_column.xml" relativeToChangelogFile="true"/>
+    <include file="004.15_file_type_migrate_to_enum.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

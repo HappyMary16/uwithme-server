@@ -4,11 +4,14 @@ import java.time.Instant;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
+import com.mborodin.uwm.api.enums.FileType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,8 +31,9 @@ public class FileDB {
     private String name;
     private String path;
     private Long subjectId;
-    @Column(name = "type_id")
-    private Integer fileTypeId;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type")
+    private FileType type;
     private Instant createDate;
     private String owner;
 }

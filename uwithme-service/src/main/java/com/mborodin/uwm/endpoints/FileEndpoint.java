@@ -15,6 +15,7 @@ import com.mborodin.uwm.api.AccessToFileApi;
 import com.mborodin.uwm.api.FileApi;
 import com.mborodin.uwm.api.UploadFileResponseApi;
 import com.mborodin.uwm.api.exceptions.UnknownException;
+import com.mborodin.uwm.api.enums.FileType;
 import com.mborodin.uwm.model.persistence.FileDB;
 import com.mborodin.uwm.repositories.FileRepository;
 import com.mborodin.uwm.services.FileService;
@@ -51,9 +52,11 @@ public class FileEndpoint {
                                                            @PathVariable("fileType") final Integer fileType) {
         subjectService.saveSubjectTeacherAssociationIfNotExists(subjectId, getId());
 
+        final var type = FileType.getById(fileType);
+
         return Arrays.stream(files)
                      .map(file -> {
-                         final String fileName = fileService.saveFile(file, subjectId, fileType);
+                         final String fileName = fileService.saveFile(file, subjectId, type);
                          return new UploadFileResponseApi(fileName, file.getContentType(), file.getSize());
                      })
                      .collect(Collectors.toList());
