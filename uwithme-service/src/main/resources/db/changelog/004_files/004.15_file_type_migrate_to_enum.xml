@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+    <!--
+      Migrates the files.type_id INTEGER column to files.type VARCHAR storing the
+      FileType enum name, mapping legacy values 1 -> LECTURE and 2 -> TASK.
+      Existing data is preserved.
+    -->
+    <changeSet author="sakoran" id="004.15">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="files" columnName="type_id"/>
+        </preConditions>
+        <addColumn tableName="files">
+            <column name="type" type="VARCHAR(50)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet author="sakoran" id="004.16">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="files" columnName="type_id"/>
+        </preConditions>
+        <update tableName="files">
+            <column name="type" value="LECTURE"/>
+            <where>type_id = 1</where>
+        </update>
+        <update tableName="files">
+            <column name="type" value="TASK"/>
+            <where>type_id = 2</where>
+        </update>
+    </changeSet>
+
+    <changeSet author="sakoran" id="004.17">
+        <preConditions onFail="MARK_RAN">
+            <foreignKeyConstraintExists foreignKeyName="fk_files_type"/>
+        </preConditions>
+        <dropForeignKeyConstraint baseTableName="files"
+                                  constraintName="fk_files_type"/>
+    </changeSet>
+
+    <changeSet author="sakoran" id="004.18">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="files" columnName="type_id"/>
+        </preConditions>
+        <dropColumn tableName="files" columnName="type_id"/>
+    </changeSet>
+
+    <changeSet author="sakoran" id="004.19">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="files" columnName="type"/>
+        </preConditions>
+        <addNotNullConstraint tableName="files"
+                              columnName="type"
+                              columnDataType="VARCHAR(50)"/>
+    </changeSet>
+</databaseChangeLog>
